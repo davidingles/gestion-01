@@ -1,0 +1,16 @@
+{
+  "name": "gestion-fabrica",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Aplicación de escritorio para la gestión de una fábrica",
+  "scripts": {
+    "tauri": "tauri",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4"
+  }
+}

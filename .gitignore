@@ -1,0 +1,17 @@
+# Dependencias de Node
+node_modules/
+
+# Salida de compilación del frontend (Vite)
+frontend/dist/
+
+# Artefactos de compilación de Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Archivos de entorno locales (credenciales, nunca versionar)
+.env
+*.env
+
+# Archivos de sistema operativo
+Thumbs.db
+.DS_Store

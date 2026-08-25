@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Estilos principales de la aplicación de gestión de fábrica
+   Enfoque: mobile-first
+   ========================================================================== */
+
+/* Variables de diseño (colores, tipografía, espaciados) */
+:root {
+  --color-fondo: #f4f6fb;
+  --color-superficie: #ffffff;
+  --color-primario: #1d4ed8;
+  --color-primario-oscuro: #1e40af;
+  --color-texto: #1e293b;
+  --color-texto-suave: #64748b;
+  --color-borde: #e2e8f0;
+  --radio-borde: 0.75rem;
+  --sombra: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Encabezado del menú principal */
+.encabezado {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.encabezado__titulo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+}
+
+.encabezado__subtitulo {
+  color: var(--color-texto-suave);
+}
+
+/* Menú principal */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.menu__boton {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.menu__boton:hover {
+  border-color: var(--color-primario);
+  transform: translateY(-2px);
+}
+
+.menu__boton:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+/* Formularios */
+.formulario {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formulario--error {
+  text-align: center;
+}
+
+.formulario__encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.formulario__titulo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+}
+
+.formulario__descripcion {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+.boton-volver {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--color-primario);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.boton-volver:hover {
+  text-decoration: underline;
+}
+
+/* Campos del formulario */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo__etiqueta {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo__entrada {
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  background-color: var(--color-superficie);
+}
+
+.campo__entrada:focus {
+  outline: 2px solid var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+/* Botones de acción */
+.boton-primario {
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-primario);
+  border: none;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.boton-primario:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+/* Pantallas más grandes: menú en cuadrícula */
+@media (min-width: 48rem) {
+  #app {
+    max-width: 52rem;
+  }
+
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .encabezado__titulo {
+    font-size: 2rem;
+  }
+}
