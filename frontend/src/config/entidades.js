@@ -57,6 +57,28 @@ export const ENTIDADES = [
       { id: "telefono", etiqueta: "Teléfono", tipo: "tel", requerido: false },
     ],
   },
+  {
+    id: "articulos",
+    titulo: "Artículos",
+    descripcion: "Gestión de artículos de la fábrica",
+    campos: [
+      { id: "codigo", etiqueta: "Código", tipo: "text", requerido: true },
+      { id: "nombre", etiqueta: "Nombre", tipo: "text", requerido: true },
+      { id: "stock", etiqueta: "Stock", tipo: "number", requerido: false },
+      { id: "precio", etiqueta: "Precio", tipo: "number", requerido: false },
+    ],
+  },
+  {
+    id: "tintas",
+    titulo: "Tintas",
+    descripcion: "Registro de tintas de impresión",
+    campos: [
+      { id: "codigo", etiqueta: "Código", tipo: "text", requerido: true },
+      { id: "color", etiqueta: "Color", tipo: "text", requerido: false },
+      { id: "proveedor", etiqueta: "Proveedor", tipo: "text", requerido: false },
+      { id: "stock", etiqueta: "Stock", tipo: "number", requerido: false },
+    ],
+  },
 ];
 
 // Devuelve una entidad por su id o undefined si no existe

@@ -52,3 +52,23 @@ CREATE TABLE trabajadores (
     telefono TEXT,
     creado_en TIMESTAMP NOT NULL DEFAULT now()
 );
+
+-- Artículos fabricados o comercializados por la fábrica
+CREATE TABLE articulos (
+    id SERIAL PRIMARY KEY,
+    codigo TEXT NOT NULL,
+    nombre TEXT NOT NULL,
+    stock INTEGER,
+    precio NUMERIC(10, 2),
+    creado_en TIMESTAMP NOT NULL DEFAULT now()
+);
+
+-- Tintas de impresión utilizadas en la producción
+CREATE TABLE tintas (
+    id SERIAL PRIMARY KEY,
+    codigo TEXT NOT NULL,
+    color TEXT,
+    proveedor TEXT,
+    stock INTEGER,
+    creado_en TIMESTAMP NOT NULL DEFAULT now()
+);
