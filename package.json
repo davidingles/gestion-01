@@ -6,11 +6,19 @@
   "scripts": {
     "tauri": "tauri",
     "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "start:backend": "npm --prefix backend start",
     "build:frontend": "npm --prefix frontend run build",
+    "dev:todo": "concurrently --names backend,frontend --prefix-colors blue,green \"npm:dev:backend\" \"npm:dev:frontend\"",
     "dev": "tauri dev",
-    "build": "tauri build"
+    "build": "tauri build",
+    "db:start": "net start postgresql-x64-17",
+    "db:stop": "net stop postgresql-x64-17",
+    "db:esquema": "psql -U postgres -d gestion_fabrica -f database/schema.sql",
+    "db:datos": "psql -U postgres -d gestion_fabrica -f database/datos-ejemplo.sql"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.11.4"
+    "@tauri-apps/cli": "^2.11.4",
+    "concurrently": "^10.0.5"
   }
 }

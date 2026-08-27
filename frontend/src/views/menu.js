@@ -1,10 +1,10 @@
 // Vista del menú principal: muestra los accesos a cada sección de la aplicación
 
 import { ENTIDADES } from "../config/entidades.js";
-import { navegar } from "../router.js";
 
-// Renderiza el menú principal dentro del contenedor indicado
-export function renderizarMenu(contenedor) {
+// Renderiza el menú principal dentro del contenedor indicado.
+// Al pulsar un botón se invoca la función alSeleccionar con el id de la entidad.
+export function renderizarMenu(contenedor, alSeleccionar) {
   contenedor.innerHTML = "";
 
   const encabezado = document.createElement("header");
@@ -29,8 +29,8 @@ export function renderizarMenu(contenedor) {
     boton.type = "button";
     boton.className = "menu__boton";
     boton.textContent = entidad.titulo;
-    boton.setAttribute("aria-label", `Abrir el formulario de ${entidad.titulo}`);
-    boton.addEventListener("click", () => navegar(`/${entidad.id}`));
+    boton.setAttribute("aria-label", `Mostrar el formulario de ${entidad.titulo}`);
+    boton.addEventListener("click", () => alSeleccionar(entidad.id));
     lista.appendChild(boton);
   });
 

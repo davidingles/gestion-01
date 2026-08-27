@@ -1,24 +1,27 @@
-// Punto de entrada de la aplicación: registra las rutas y arranca el enrutador
+// Punto de entrada de la aplicación: monta el menú y la ventana de contenido
 
 import "./styles/main.css";
-import { iniciarEnrutador, registrarRuta } from "./router.js";
-import { ENTIDADES } from "./config/entidades.js";
 import { renderizarMenu } from "./views/menu.js";
-import { renderizarFormulario } from "./views/formulario.js";
+import { renderizarListado } from "./views/listado.js";
 
 // Identificador del contenedor raíz definido en index.html
 const CONTENEDOR_APP_ID = "app";
 
-// Contenedor raíz donde se renderizan todas las vistas
+// Contenedor raíz de la aplicación
 const contenedor = document.getElementById(CONTENEDOR_APP_ID);
 
-// Ruta principal: menú con los accesos a todas las secciones
-registrarRuta("/", () => renderizarMenu(contenedor));
+// Contenedor superior: aloja el menú con los botones de cada sección
+const contenedorMenu = document.createElement("div");
+contenedorMenu.className = "contenedor-menu";
 
-// Registra una ruta por cada entidad para mostrar su formulario correspondiente
-ENTIDADES.forEach((entidad) => {
-  registrarRuta(`/${entidad.id}`, () => renderizarFormulario(contenedor, entidad.id));
+// Contenedor inferior: aloja la ventana con el contenido de la sección seleccionada
+const contenedorPanel = document.createElement("div");
+contenedorPanel.className = "contenedor-panel";
+
+contenedor.appendChild(contenedorMenu);
+contenedor.appendChild(contenedorPanel);
+
+// Renderiza el menú; al pulsar un botón se muestra su listado en la ventana inferior
+renderizarMenu(contenedorMenu, (idEntidad) => {
+  renderizarListado(contenedorPanel, idEntidad);
 });
-
-// Inicia el enrutador para mostrar la vista correspondiente a la URL actual
-iniciarEnrutador();
