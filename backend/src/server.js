@@ -42,6 +42,7 @@ const RECURSOS = [
     columnas: ["nombre", "telefono", "email", "direccion"],
     obligatorias: ["nombre"],
     numericas: [],
+    columnasBusqueda: ["nombre", "telefono", "email", "direccion"],
     consultaListado: "SELECT id, nombre, telefono, email, direccion FROM clientes ORDER BY id",
   },
   {
@@ -50,6 +51,7 @@ const RECURSOS = [
     columnas: ["nombre", "telefono", "email", "direccion"],
     obligatorias: ["nombre"],
     numericas: [],
+    columnasBusqueda: ["nombre", "telefono", "email", "direccion"],
     consultaListado: "SELECT id, nombre, telefono, email, direccion FROM proveedores ORDER BY id",
   },
   {
@@ -58,6 +60,7 @@ const RECURSOS = [
     columnas: ["codigo", "descripcion", "cliente_id", "fecha_alta"],
     obligatorias: ["codigo"],
     numericas: ["cliente_id"],
+    columnasBusqueda: ["codigo", "descripcion"],
     consultaListado: `SELECT c.id, c.codigo, c.descripcion, c.fecha_alta AS fecha, cl.nombre AS cliente
                      FROM cliches c
                      LEFT JOIN clientes cl ON cl.id = c.cliente_id
@@ -73,6 +76,7 @@ const RECURSOS = [
     columnas: ["numero", "cliente_id", "fecha", "estado"],
     obligatorias: ["numero", "cliente_id"],
     numericas: ["cliente_id"],
+    columnasBusqueda: ["numero", "estado"],
     consultaListado: `SELECT p.id, p.numero, p.fecha, p.estado, cl.nombre AS cliente
                      FROM pedidos p
                      JOIN clientes cl ON cl.id = p.cliente_id
@@ -88,6 +92,7 @@ const RECURSOS = [
     columnas: ["nombre", "apellidos", "puesto", "telefono"],
     obligatorias: ["nombre", "apellidos"],
     numericas: [],
+    columnasBusqueda: ["nombre", "apellidos", "puesto", "telefono"],
     consultaListado: "SELECT id, nombre, apellidos, puesto, telefono FROM trabajadores ORDER BY id",
   },
   {
@@ -96,6 +101,7 @@ const RECURSOS = [
     columnas: ["codigo", "nombre", "stock", "precio"],
     obligatorias: ["codigo", "nombre"],
     numericas: ["stock", "precio"],
+    columnasBusqueda: ["codigo", "nombre"],
     consultaListado: "SELECT id, codigo, nombre, stock, precio FROM articulos ORDER BY id",
   },
   {
@@ -104,6 +110,7 @@ const RECURSOS = [
     columnas: ["codigo", "color", "proveedor", "stock"],
     obligatorias: ["codigo"],
     numericas: ["stock"],
+    columnasBusqueda: ["codigo", "color", "proveedor"],
     consultaListado: "SELECT id, codigo, color, proveedor, stock FROM tintas ORDER BY id",
   },
 ];
@@ -149,6 +156,44 @@ app.get("/api/:entidad", async (request, response) => {
     response
       .status(500)
       .json({ error: `No se pudieron obtener los registros de ${recurso.entidad}` });
+  }
+});
+
+// Búsqueda local de registros de una entidad por texto.
+// Devuelve el id y una etiqueta legible de cada coincidencia para que el
+// frontend pueda abrir el registro completo con su ficha de edición.
+app.get("/api/:entidad/buscar", async (request, response) => {
+  const recurso = encontrarRecurso(request.params.entidad);
+
+  if (!recurso) {
+    return response.status(404).json({ error: "Sección no encontrada" });
+  }
+
+  const texto = String(request.query.q || "").trim();
+
+  if (texto === "") {
+    return response.json([]);
+  }
+
+  // El patrón se pasa como parámetro para evitar inyección SQL
+  const patron = `%${texto}%`;
+  const condiciones = recurso.columnasBusqueda.map((columna) => `${columna}::text ILIKE $1`);
+  const etiqueta = recurso.columnasBusqueda
+    .map((columna) => `NULLIF(${columna}::text, '')`)
+    .join(", ");
+
+  const consulta = `SELECT id, concat_ws(' — ', ${etiqueta}) AS etiqueta
+                    FROM ${recurso.tabla}
+                    WHERE ${condiciones.join(" OR ")}
+                    ORDER BY id
+                    LIMIT 20`;
+
+  try {
+    const resultado = await pool.query(consulta, [patron]);
+    response.json(resultado.rows);
+  } catch (error) {
+    console.error(`Error al buscar en ${recurso.entidad}:`, error.message);
+    response.status(500).json({ error: `No se pudieron buscar registros en ${recurso.entidad}` });
   }
 });
 

@@ -365,3 +365,94 @@ body {
 .boton-accion--eliminar:hover {
   background-color: #fecaca;
 }
+
+/* ==========================================================================
+   Buscador (barra siempre visible sobre la ventana de contenido)
+   ========================================================================== */
+
+.contenedor-buscador {
+  flex-shrink: 0;
+}
+
+.buscador {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.buscador__entrada {
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  background-color: var(--color-superficie);
+}
+
+.buscador__entrada:focus {
+  outline: 2px solid var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.buscador__entrada:disabled {
+  background-color: var(--color-fondo);
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
+.buscador__boton {
+  padding: 0.65rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background-color: var(--color-primario);
+  border: none;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.buscador__boton:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.buscador__boton:disabled {
+  background-color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
+.buscador__resultados {
+  margin-top: 0.5rem;
+}
+
+.buscador__lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.buscador__resultado {
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.buscador__resultado:hover {
+  border-color: var(--color-primario);
+}
+
+.buscador__resultado--seleccionado {
+  border-color: var(--color-primario);
+  background-color: #eff6ff;
+  font-weight: 600;
+}
+
+.buscador__aviso {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}

@@ -159,7 +159,7 @@ export async function renderizarListado(contenedor, idEntidad) {
 }
 
 // Obtiene un registro de la API y abre el formulario en modo edición
-async function cargarRegistroParaEditar(contenedor, entidad, idRegistro) {
+export async function cargarRegistroParaEditar(contenedor, entidad, idRegistro) {
   try {
     const respuesta = await fetch(`${URL_API}/${entidad.id}/${idRegistro}`);
 

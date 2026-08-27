@@ -2,6 +2,8 @@
 
 Aplicación de escritorio para la gestión de una fábrica (clientes, proveedores, clichés, pedidos y trabajadores).
 
+Cada sección dispone de un buscador en la barra superior: escribe para ver coincidencias dentro de la sección activa y pulsa el botón **ENTRAR** para abrir el registro encontrado en modo edición.
+
 ## Tecnologías
 
 - **Frontend:** JavaScript (ES Modules) + Vite
